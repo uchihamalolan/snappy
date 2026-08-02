@@ -156,7 +156,7 @@ async function captureFrame(
   if (destination === "TAB") {
     const blob = await canvas.convertToBlob({ type: "image/png" });
     const url = URL.createObjectURL(blob);
-    browser.runtime.sendMessage({ type: "open-tab", url });
+    void browser.runtime.sendMessage({ type: "open-tab", url });
   } else {
     const blob = await canvas.convertToBlob({ type: "image/webp", quality: 0.98 });
     const url = URL.createObjectURL(blob);
@@ -172,13 +172,13 @@ function init() {
 
     switch (message.type) {
       case "start-recording":
-        startRecording(message.data, { mode: "recording" });
+        void startRecording(message.data, { mode: "recording" });
         break;
       case "stop-recording":
-        stopRecording();
+        void stopRecording();
         break;
       case "capture-frame":
-        captureFrame(message.data.streamId, message.data.destination, message.data.videoRect);
+        void captureFrame(message.data.streamId, message.data.destination, message.data.videoRect);
         break;
       default:
         throw new Error("Unrecognized message type: " + message.type);

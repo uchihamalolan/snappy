@@ -45,7 +45,7 @@ export default defineBackground(() => {
     });
 
     // setting initial state
-    setSnapStore({
+    await setSnapStore({
       snapScreenMode: "SCREEN_CAPTURE",
       recordingTab: -1,
       captureDestination: "TAB",
@@ -83,7 +83,7 @@ export default defineBackground(() => {
 
   browser.runtime.onMessage.addListener((message) => {
     if (message.type === "open-tab") {
-      browser.tabs.create({ url: message.url });
+      void browser.tabs.create({ url: message.url });
     }
   });
 

@@ -7,7 +7,7 @@ import { transition } from "./fsm";
 type Tab = Browser.tabs.Tab;
 
 async function sendMessageToOffscreen(message: OffscreenMessage) {
-  browser.runtime.sendMessage({
+  await browser.runtime.sendMessage({
     ...message,
     target: "offscreen",
   });
@@ -75,7 +75,7 @@ export const CaptureController = {
         }
         const videoRect = await getVideoRect(tab.id!);
         const streamId = await createOffscreenDocument(tab);
-        sendMessageToOffscreen({
+        await sendMessageToOffscreen({
           type: "capture-frame",
           data: { streamId, destination: captureDestination, videoRect },
         });

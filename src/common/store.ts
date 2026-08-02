@@ -43,6 +43,6 @@ async function updateIcon() {
 }
 
 function setActionButton(path: string, title: string, _tabId: number | undefined) {
-  browser.action.setIcon({ path });
-  browser.action.setTitle({ title });
+  void browser.action.setIcon({ path });
+  void browser.action.setTitle({ title });
 }
