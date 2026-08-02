@@ -27,6 +27,6 @@ export default defineConfig({
         },
         description: "Trigger screenshot or start/stop recording",
       },
-    }
+    },
   },
 });

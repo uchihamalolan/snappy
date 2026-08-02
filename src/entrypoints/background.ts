@@ -1,10 +1,10 @@
-import { defineBackground } from "wxt/utils/define-background";
 import { browser } from "wxt/browser";
+import { defineBackground } from "wxt/utils/define-background";
 
 import { CaptureController } from "../common/capture";
 import { setSnapStore } from "../common/store";
-import { canProceed } from "../common/utils";
 import type { SnapStore } from "../common/types";
+import { canProceed } from "../common/utils";
 
 export default defineBackground(() => {
   browser.runtime.onInstalled.addListener(async () => {
