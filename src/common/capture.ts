@@ -1,8 +1,8 @@
-import { browser, type Browser } from "wxt/browser";
+import { type Browser, browser } from "@wxt-dev/browser";
 
 import { transition } from "./fsm";
 import { getSnapStore } from "./store";
-import type { SnapScreenMode, OffscreenMessage, VideoRect } from "./types";
+import type { OffscreenMessage, SnapScreenMode, VideoRect } from "./types";
 
 type Tab = Browser.tabs.Tab;
 

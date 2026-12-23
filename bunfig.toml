@@ -1,0 +1,10 @@
+[lint]
+typeAware = true
+typeCheck = true
+plugins = ["eslint", "typescript", "unicorn", "oxc", "jsx-a11y"]
+
+[fmt]
+semi = true
+printWidth = 100
+sortImports = true
+sortTailwindcss = true
